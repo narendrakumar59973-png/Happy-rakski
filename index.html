@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Raksha Bandhan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            
+            /* --- नया सुंदर बैकग्राउंड और पटाखे वाला एनीमेशन --- */
+            background: linear-gradient(160deg, #ff8c42, #ffbc3b);
+            overflow: hidden; /* To contain the fireworks */
+            position: relative;
+        }
+
+        /* --- पटाखे वाले एनीमेशन के लिए अलग लेयर --- */
+        .fireworks-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://i.gifer.com/origin/e3/e39818413b53b479e4975753b85b46e8_w200.gif');
+            background-size: cover;
+            background-position: center;
+            z-index: -1; /* यह सुनिश्चित करता है कि एनीमेशन सबसे पीछे रहे */
+            opacity: 0.7; /* एनीमेशन को थोड़ा हल्का दिखाने के लिए */
+        }
+
+        .main-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .gif-container {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .top-text {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            font-size: 14px;
+            font-weight: bold;
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 6px 15px;
+            border-radius: 20px;
+            z-index: 2;
+        }
+
+        .gif-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+        }
+
+        .form-title {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: #d9534f; /* A nice festive red */
+            margin-bottom: 15px;
+            min-height: 42px; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .name-input {
+            width: calc(100% - 24px);
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .name-input:focus {
+            outline: none;
+            border-color: #ff8c42;
+            box-shadow: 0 0 8px rgba(255, 140, 66, 0.4);
+        }
+
+        .whatsapp-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #28a745, #218838);
+            color: white;
+            padding: 14px 30px;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 18px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            border: none;
+        }
+
+        .whatsapp-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- पटाखे वाला बैकग्राउंड -->
+    <div class="fireworks-bg"></div>
+
+    <div class="main-container">
+
+        <div class="gif-container">
+            <div class="top-text">Gulshan Remixer</div>
+            <!-- अपनी राखी वाली इमेज का सही नाम यहाँ लिखें (जैसे rakhi-photo.png) -->
+            <img src="rakhi.gif" alt="Happy Raksha Bandhan Image">
+        </div>
+
+        <h3 id="formTitle" class="form-title">अपना नाम लिखें</h3>
+        
+        <input type="text" id="userName" class="name-input" placeholder="यहाँ अपना नाम दर्ज करें">
+        <br>
+        <a class="whatsapp-button" href="javascript:void(0);" onclick="shareOnWhatsApp()">
+            WhatsApp पर शेयर करें
+        </a>
+    </div>
+
+    <script>
+        const userNameInput = document.getElementById('userName');
+        const formTitle = document.getElementById('formTitle');
+        const originalTitle = 'अपना नाम लिखें';
+
+        // जैसे ही कोई बॉक्स में लिखेगा, नाम ऊपर दिखने लगेगा
+        userNameInput.addEventListener('input', function() {
+            if (userNameInput.value.trim() !== '') {
+                formTitle.textContent = userNameInput.value;
+            } else {
+                formTitle.textContent = originalTitle;
+            }
+        });
+
+        function shareOnWhatsApp() {
+            var userName = document.getElementById('userName').value;
+            if (userName.trim() === '') {
+                alert('कृपया पहले अपना नाम दर्ज करें।');
+                return;
+            }
+            
+            var pageUrl = window.location.href;
+            var message = '✨ ' + userName + ' की तरफ से आपको रक्षा बंधन की हार्दिक शुभकामनाएं! ✨\n\nमेरी तरफ से यह विशेष शुभकामना संदेश देखें:\n' + pageUrl;
+
+            var whatsappUrl = "whatsapp://send?text=" + encodeURIComponent(message);
+            window.location.href = whatsappUrl;
+        }
+    </script>
+
+</body>
+</html>
+<script type="text/javascript">
+	atOptions = {
+		'key' : '0e7cb8654d28362645b835dc073f0499',
+		'format' : 'iframe',
+		'height' : 300,
+		'width' : 160,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/0e7cb8654d28362645b835dc073f0499/invoke.js"></script>
